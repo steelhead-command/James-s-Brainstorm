@@ -1,0 +1,25 @@
+# Build outputs
+build/
+DerivedData/
+
+# Xcode
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.xcodeproj
+
+# Test results
+*.xcresult
+
+# Coverage
+coverage.json
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.swp
+
+# Secrets
+Secrets.swift
