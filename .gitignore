@@ -23,3 +23,6 @@ coverage.json
 
 # Secrets
 Secrets.swift
+
+# Firecrawl research cache
+.firecrawl/
