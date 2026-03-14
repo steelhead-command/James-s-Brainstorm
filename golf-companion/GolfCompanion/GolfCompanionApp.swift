@@ -6,8 +6,8 @@ struct GolfCompanionApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LeaderboardView(
-                viewModel: container.leaderboardViewModel
+            TournamentListView(
+                viewModel: container.tournamentListViewModel
             )
         }
     }

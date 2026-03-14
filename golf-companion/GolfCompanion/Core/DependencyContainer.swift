@@ -61,7 +61,18 @@ class DependencyContainer: ObservableObject {
         )
     }()
 
+    lazy var espnRepository: ESPNRepository = {
+        ESPNRepository(
+            networkClient: networkClient,
+            cache: golfCache
+        )
+    }()
+
     // MARK: - ViewModels
+
+    lazy var tournamentListViewModel: TournamentListViewModel = {
+        TournamentListViewModel(espnRepository: espnRepository)
+    }()
 
     lazy var leaderboardViewModel: LeaderboardViewModel = {
         LeaderboardViewModel(
@@ -70,6 +81,15 @@ class DependencyContainer: ObservableObject {
             detectionService: tournamentDetectionService
         )
     }()
+
+    func espnLeaderboardViewModel(tour: GolfTour, eventId: String, tournament: Tournament) -> LeaderboardViewModel {
+        LeaderboardViewModel(
+            espnRepository: espnRepository,
+            tour: tour,
+            eventId: eventId,
+            tournament: tournament
+        )
+    }
 
     func playerProfileViewModel(for player: PlayerTournament, tournament: Tournament) -> PlayerProfileViewModel {
         PlayerProfileViewModel(
